@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="1era Evaluación Parcial de Física - Tecnicatura en Logística - UTN Concepción Tucumán.">
+    <title>1era Evaluación Parcial - Física</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Institucional -->
+        <header class="main-header">
+            <div class="header-overlay"></div>
+            <div class="header-content">
+                <img src="logo_utn.jpg" alt="Logo UTN" class="header-logo">
+                <h1>1era Evaluación Parcial</h1>
+                <h2>Asignatura: FÍSICA</h2>
+                <h3>Tecnicatura en Logística</h3>
+                <p class="institution">Facultad Tecnológica Nacional - Sede Concepción Tucumán</p>
+                <p class="professor">Profesor: Ing. Rodolfo Aldo Rodríguez</p>
+            </div>
+        </header>
+
+        <!-- Contenido Principal -->
+        <main class="content-wrapper">
+            
+            <!-- Pantalla de Registro -->
+            <section id="registration-section" class="card glass">
+                <div class="card-header">
+                    <h2>Registro del Alumno</h2>
+                    <p>Por favor, ingresá tus datos para comenzar o continuar con la evaluación.</p>
+                </div>
+                <form id="registration-form" class="form-grid">
+                    <div class="form-group">
+                        <label for="student-name">Nombre y Apellido Completo</label>
+                        <input type="text" id="student-name" name="student-name" required placeholder="Ej. Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label for="student-dni">DNI / Documento</label>
+                        <input type="text" id="student-dni" name="student-dni" required placeholder="Ej. 12345678">
+                    </div>
+
+                    <button type="submit" id="btn-start" class="btn-primary">Ingresar a la Evaluación</button>
+                </form>
+            </section>
+
+            <!-- Pantalla del Examen (Oculta inicialmente) -->
+            <section id="exam-section" class="card glass hidden">
+                <div class="exam-header">
+                    <div class="student-info-bar">
+                        <span id="display-name">Alumno: </span>
+                        <span id="display-dni">DNI: </span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="exam-progress" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Contenedor de Preguntas -->
+                <div id="questions-container">
+                    <!-- Las preguntas se generarán dinámicamente aquí -->
+                </div>
+
+                <!-- Barra de Navegación del Examen -->
+                <div class="exam-nav">
+                    <button id="btn-prev" class="btn-secondary" disabled>Anterior</button>
+                    <button id="btn-next" class="btn-primary">Siguiente</button>
+                    <button id="btn-submit" class="btn-success hidden">Finalizar y Enviar</button>
+                </div>
+            </section>
+
+            <!-- Modal de Ayuda / Ejemplo Resuelto -->
+            <div id="help-modal" class="modal hidden">
+                <div class="modal-content glass">
+                    <span class="close-modal">&times;</span>
+                    <div id="help-content">
+                        <!-- El contenido de ayuda se cargará dinámicamente -->
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <p>&copy; 2026 - Tecnicatura en Logística - UTN Concepción</p>
+        </footer>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

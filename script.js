@@ -59,20 +59,21 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             id: 1,
             topic: 'Magnitudes',
-            text: 'Un depósito frigorífico mide <strong>{l} m</strong> × <strong>{w} m</strong> × <strong>{h} m</strong>. Calcular su volumen en m³, en litros y en cm³.',
+            text: 'Un depósito frigorífico mide <strong>{l} m</strong> × <strong>{w} m</strong> × <strong>{h} m</strong>. Calcular su volumen en <strong>Litros</strong>.',
             generate: () => {
                 const l = rand(10, 15);
                 const w = rand(5, 10);
                 const h = parseFloat((Math.random() * 2 + 3).toFixed(1));
                 const v = l * w * h;
+                const v_litros = v * 1000;
                 return {
                     params: { l, w, h },
-                    correct: `${v.toFixed(1)} m³`,
-                    unit: 'm³ (y conversiones)',
-                    help: '<strong>Fórmula:</strong> Volumen = Largo × Ancho × Alto. 1 m³ = 1000 Litros = 1.000.000 cm³.'
+                    correct: v_litros.toFixed(0),
+                    unit: 'Litros',
+                    help: '<strong>Fórmula:</strong> Volumen = Largo × Ancho × Alto. Recordá que 1 m³ equivale a 1000 Litros.'
                 };
             },
-            help: '<strong>Fórmula:</strong> Volumen = Largo × Ancho × Alto. 1 m³ = 1000 Litros = 1.000.000 cm³.'
+            help: '<strong>Fórmula:</strong> Volumen = Largo × Ancho × Alto. Recordá que 1 m³ equivale a 1000 Litros.'
         },
         {
             id: 2,
@@ -82,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const v = parseFloat((Math.random() * 2 + 1.5).toFixed(1));
                 return {
                     params: { v },
-                    correct: `${(v * 3.6).toFixed(1)} km/h`,
+                    correct: `${(v * 3.6).toFixed(1)}, ${(v * 6000).toFixed(0)}`,
                     unit: 'km/h y cm/min',
                     help: '<strong>Ayuda (Fórmula):</strong> Para pasar de m/s a km/h multiplicá por 3.6. Para cm/min, multiplicá por 100 (cm) y por 60 (seg).'
                 };
